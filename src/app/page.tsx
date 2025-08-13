@@ -13,9 +13,6 @@ export default function Home() {
         <Link href="/teachers" className="btn btn--primary">
           Найти преподавателя
         </Link>
-        <Link href="/auth" className="btn btn--outline">
-          Войти
-        </Link>
       </div>
     </div>
   );

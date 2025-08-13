@@ -1,0 +1,70 @@
+// Стили для шапки сайта
+.header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  &__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #007bff;
+    text-decoration: none;
+
+    &:hover {
+      color: #0056b3;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__link {
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #007bff;
+    }
+  }
+}
+
+// Размеры кнопок
+.btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .header {
+    &__container {
+      padding: 0 1rem;
+    }
+
+    &__nav {
+      gap: 1rem;
+    }
+
+    &__link {
+      display: none; // Скрываем ссылки на мобильных, можно добавить мобильное меню
+    }
+  }
+}

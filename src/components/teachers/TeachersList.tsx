@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { apiService } from "@/lib/api";
+import { useAuth } from "@/hooks/useAuth";
 import TeacherCard from "./TeacherCard";
 import TeachersFilter from "./TeachersFilter";
 
@@ -38,6 +40,8 @@ export default function TeachersList() {
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { isAuthenticated, loading: authLoading } = useAuth();
+  const router = useRouter();
 
   const loadTeachers = async () => {
     try {
@@ -55,8 +59,14 @@ export default function TeachersList() {
   };
 
   useEffect(() => {
-    loadTeachers();
-  }, []);
+    if (!authLoading) {
+      if (!isAuthenticated) {
+        router.push("/auth");
+        return;
+      }
+      loadTeachers();
+    }
+  }, [authLoading, isAuthenticated, router]);
 
   const handleFilterChange = useCallback(
     (filters: { category: string; search: string }) => {
@@ -91,7 +101,7 @@ export default function TeachersList() {
     [teachers]
   );
 
-  if (loading) {
+  if (authLoading || loading) {
     return (
       <div className="teachers-list">
         <div className="loading-container">

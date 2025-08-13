@@ -10,10 +10,13 @@ interface LoginData {
   password: string;
 }
 
-interface SignUpData extends LoginData {
+interface SignUpData {
   name: string;
   surname: string;
-  birthdate: Date;
+  email: string;
+  password: string;
+  birthdate: string; // ISO string format
+  avatar?: string; // base64 encoded image
 }
 
 interface LoginResponse {

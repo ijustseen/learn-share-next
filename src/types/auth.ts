@@ -29,15 +29,13 @@ export interface LoginCredentials {
 /** Данные для регистрации нового пользователя */
 export interface UserRegistrationData extends LoginCredentials {
   /** Имя пользователя */
-  firstName: string;
+  name: string;
   /** Фамилия пользователя */
-  lastName: string;
+  surname: string;
   /** Дата рождения в формате ISO */
-  birthDate: string;
-  /** Согласие с условиями использования */
-  acceptTerms: boolean;
-  /** Согласие на получение уведомлений */
-  acceptNotifications?: boolean;
+  birthdate: string;
+  /** Аватар в base64 (опционально) */
+  avatar?: string;
 }
 
 /** Токены аутентификации */
